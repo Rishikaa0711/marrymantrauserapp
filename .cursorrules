@@ -1,0 +1,17 @@
+# .cursorrules
+rules:
+  - when: "creating a new React Native JS project"
+    do:
+      - Run: |
+          npm install -g react-native-cli
+          npx react-native init MyApp
+          cd MyApp
+          npm install @react-navigation/native @react-navigation/native-stack \
+            react-native-screens react-native-safe-area-context \
+            @reduxjs/toolkit react-redux
+          npm install -D eslint @react-native-community/eslint-config prettier \
+            eslint-config-prettier eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-import
+      - Create folders: src/api src/components src/hooks src/navigation src/screens src/store src/theme src/utils
+      - Create files: .eslintrc.js .prettierrc
+      - Commit: "chore: setup react native JS project with eslint and prettier"
+
